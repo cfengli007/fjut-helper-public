@@ -1,9 +1,9 @@
 {
-  "version": "1.4.0",
-  "versionCode": 5,
-  "notes": "1. 课表块文字顶格排满：修正字宽估算（中文按整字宽），课程名不再被截断；字段间无空行，一行可显示 3 个汉字\n2. 检查更新修复：网络失败不再误报「已是最新」，失败明确提示检查网络；请求带缓存穿透参数，避免读到旧清单；已是最新时同时显示本地与服务器版本\n3. 设置页拆分为「版本 / 检查更新 / 关于」三张卡片",
-  "apkUrl": "https://pub-9af78198773a4c3ba438f3fd34a748a4.r2.dev/apk/fjut-helper-v1.4.0.apk",
-  "apkUrlFallback": "https://github.com/cfengli007/fjut-helper/releases/download/v1.4.0/fjut-helper-v1.4.0.apk",
-  "sha256": "e27746d283f4a991669a140f77764711a691e94a5536139e3b59147993795c2c",
+  "version": "1.5.0",
+  "versionCode": 6,
+  "notes": "1. 检查更新重做：五路镜像并发取最高版本（Cloudflare Pages/R2 优先、GitHub Release 直链不限流），CDN 旧缓存不再误判已是最新\n2. 设置页统一：版本只显示版本号；检查更新是按钮；关于是按钮，点开弹窗查看简介/数据来源/项目地址\n3. 安装包自动同步：Cloudflare Worker 每 15 分钟自动把 Release 的 APK 与清单同步到 R2，不再需要手动上传",
+  "apkUrl": "https://pub-9af78198773a4c3ba438f3fd34a748a4.r2.dev/apk/fjut-helper-v1.5.0.apk",
+  "apkUrlFallback": "https://github.com/cfengli007/fjut-helper/releases/download/v1.5.0/fjut-helper-v1.5.0.apk",
+  "sha256": "5a61a65b4bdc99327e8746df22345b8626068c0facea484bd2e1a0edfec53893",
   "publishedAt": "2026-11-27"
 }
