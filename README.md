@@ -47,8 +47,8 @@ gh release create v1.1.0 app-release.apk \
 # 3. 同步国内镜像（Cloudflare R2，wrangler CLI 已登录）
 #    从 GitHub 公开库直接同步：
 gh release download v1.1.0 -R cfengli007/fjut-helper -p "fjut-helper-v1.1.0.apk" -D /tmp/dist/apk
-wrangler r2 object put fjut-helper/apk/fjut-helper-v1.1.0.apk --file /tmp/dist/apk/fjut-helper-v1.1.0.apk
-wrangler r2 object put fjut-helper/latest.json --file latest.json   # 更新清单同步
+wrangler r2 object put fjut-helper/apk/fjut-helper-v1.1.0.apk --file /tmp/dist/apk/fjut-helper-v1.1.0.apk --remote
+wrangler r2 object put fjut-helper/latest.json --file latest.json --remote   # 更新清单同步（wrangler 4 必须 --remote，否则只写本地模拟器）
 
 # 4. 清单同步到 Pages / git（App 三路读取）
 wrangler pages deploy /tmp/dist --project-name fjut-helper   # 仅 latest.json 即可
