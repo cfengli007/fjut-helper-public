@@ -15,7 +15,7 @@
 国内镜像（Cloudflare R2 对象存储，同步自本仓库 Release）：
 
 ```
-https://pub-9af78198773a4c3ba438f3fd34a748a4.r2.dev/apk/fjut-helper-v1.1.0.apk
+https://pub-9af78198773a4c3ba438f3fd34a748a4.r2.dev/apk/fjut-helper-v1.2.0.apk
 ```
 
 更新清单 `latest.json`（App 检查更新读取，Cloudflare / jsDelivr / GitHub 三路）：
@@ -30,6 +30,7 @@ https://raw.githubusercontent.com/cfengli007/fjut-helper/main/latest.json
 
 | 版本 | 说明 |
 | --- | --- |
+| v1.2.0 | 课表格子显示教师名并居中填满、浮动圆角玻璃 Dock 根治深色白条、校历色点居中、901 会话失效自动重登+cookie 保活、成绩页当前学期优先 |
 | v1.1.0 | 深色导航条修复（edge-to-edge 透明导航栏）、课表格子拉高首屏 8 节、校历班/休与事项色点重构、启动/设置页检查更新 |
 | v1.0.0 | 首个版本：课表 / 成绩 / 考试 / 校历，双通道登录（校园网直连 / WebVPN），深色模式 |
 
