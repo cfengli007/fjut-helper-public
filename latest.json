@@ -1,9 +1,9 @@
 {
-  "version": "1.3.0",
-  "versionCode": 4,
-  "notes": "1. 校历日期数字格内水平居中（休/班徽标仍在右上角）\n2. 课表教室格式统一为「楼 教室号」（如「博雅1 401」「教学实验楼 201」），去掉 #、-、— 等符号；教室完整显示，格子文字按空间自动配额不再上下留白\n3. 深色模式底部灰条根治（关闭系统导航栏对比度保护）\n4. Dock 栏降高（60→50），节省屏幕空间\n5. Dock 栏支持左右滑动切换页面",
-  "apkUrl": "https://pub-9af78198773a4c3ba438f3fd34a748a4.r2.dev/apk/fjut-helper-v1.3.0.apk",
-  "apkUrlFallback": "https://github.com/cfengli007/fjut-helper/releases/download/v1.3.0/fjut-helper-v1.3.0.apk",
-  "sha256": "5aa4d9270f48231389b4cbe5405f07534deff7780b8691bb2ae0949ce169b321",
+  "version": "1.4.0",
+  "versionCode": 5,
+  "notes": "1. 课表块文字顶格排满：修正字宽估算（中文按整字宽），课程名不再被截断；字段间无空行，一行可显示 3 个汉字\n2. 检查更新修复：网络失败不再误报「已是最新」，失败明确提示检查网络；请求带缓存穿透参数，避免读到旧清单；已是最新时同时显示本地与服务器版本\n3. 设置页拆分为「版本 / 检查更新 / 关于」三张卡片",
+  "apkUrl": "https://pub-9af78198773a4c3ba438f3fd34a748a4.r2.dev/apk/fjut-helper-v1.4.0.apk",
+  "apkUrlFallback": "https://github.com/cfengli007/fjut-helper/releases/download/v1.4.0/fjut-helper-v1.4.0.apk",
+  "sha256": "e27746d283f4a991669a140f77764711a691e94a5536139e3b59147993795c2c",
   "publishedAt": "2026-11-27"
 }
