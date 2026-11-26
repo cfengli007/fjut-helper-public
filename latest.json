@@ -1,9 +1,9 @@
 {
-  "version": "1.2.0",
-  "versionCode": 3,
-  "notes": "1. 课表格子显示教师名（修正数据字段），科目名/教室/教师居中排版填满格子\n2. 深色模式底部白条根治：浮动圆角玻璃 Dock（毛玻璃悬浮导航），页面背景延伸到底边\n3. 校历色点居中\n4. 修复点刷新报 901：会话失效自动重登重试，登录后每 10 分钟后台保活 cookie\n5. 成绩页总是优先显示当前学期（没出分也显示当前学期空状态），出分后刷新即见",
-  "apkUrl": "https://pub-9af78198773a4c3ba438f3fd34a748a4.r2.dev/apk/fjut-helper-v1.2.0.apk",
-  "apkUrlFallback": "https://github.com/cfengli007/fjut-helper/releases/download/v1.2.0/fjut-helper-v1.2.0.apk",
-  "sha256": "13d1103dc625f819a0260697430d26be149676ddc49d30ade02917777470a18e",
-  "publishedAt": "2026-11-26"
+  "version": "1.3.0",
+  "versionCode": 4,
+  "notes": "1. 校历日期数字格内水平居中（休/班徽标仍在右上角）\n2. 课表教室格式统一为「楼 教室号」（如「博雅1 401」「教学实验楼 201」），去掉 #、-、— 等符号；教室完整显示，格子文字按空间自动配额不再上下留白\n3. 深色模式底部灰条根治（关闭系统导航栏对比度保护）\n4. Dock 栏降高（60→50），节省屏幕空间\n5. Dock 栏支持左右滑动切换页面",
+  "apkUrl": "https://pub-9af78198773a4c3ba438f3fd34a748a4.r2.dev/apk/fjut-helper-v1.3.0.apk",
+  "apkUrlFallback": "https://github.com/cfengli007/fjut-helper/releases/download/v1.3.0/fjut-helper-v1.3.0.apk",
+  "sha256": "5aa4d9270f48231389b4cbe5405f07534deff7780b8691bb2ae0949ce169b321",
+  "publishedAt": "2026-11-27"
 }
