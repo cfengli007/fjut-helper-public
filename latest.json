@@ -1,0 +1,8 @@
+{
+  "version": "1.1.0",
+  "versionCode": 2,
+  "notes": "1. 修复深色模式底部导航条白条（edge-to-edge 透明导航栏）；\n2. 课表格子拉高，首屏显示至第 8 节，科目名与上课地点完整展示；\n3. 校历节假日重构：右上角标「班/休」，节日名只标第一日；其他事项带色下标+色点，寒暑假/军训只标起止；\n4. 新增启动时与设置页检查更新，关于页显示项目地址。",
+  "apkUrl": "https://fjut-helper.pages.dev/apk/fjut-helper-v1.1.0.apk",
+  "apkUrlFallback": "https://github.com/cfengli007/fjut-helper/releases/download/v1.1.0/fjut-helper-v1.1.0.apk",
+  "publishedAt": "2026-11-26"
+}
