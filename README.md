@@ -15,7 +15,7 @@
 国内镜像（Cloudflare R2 对象存储，同步自本仓库 Release）：
 
 ```
-https://pub-9af78198773a4c3ba438f3fd34a748a4.r2.dev/apk/fjut-helper-v1.4.0.apk
+https://pub-9af78198773a4c3ba438f3fd34a748a4.r2.dev/apk/fjut-helper-v1.5.0.apk
 ```
 
 更新清单 `latest.json`（App 检查更新读取，Cloudflare / jsDelivr / GitHub 三路）：
@@ -30,6 +30,7 @@ https://raw.githubusercontent.com/cfengli007/fjut-helper/main/latest.json
 
 | 版本 | 说明 |
 | --- | --- |
+| v1.5.0 | 检查更新多源并发取最高版本（Cloudflare 优先、Release 直链不限流、缓存旧不再误判）、设置页版本/检查更新/关于三卡统一、Release 资产自动同步 R2 |
 | v1.4.0 | 课表块顶格排满课程名不再截断、检查更新修复（失败不再误报已是最新+缓存穿透）、设置页拆分版本/检查更新/关于 |
 | v1.3.0 | 校历日期数字居中、课表教室格式统一「楼 教室号」并完整显示、深色底部灰条根治、Dock 降高、Dock 左右滑动切页 |
 | v1.2.0 | 课表格子显示教师名并居中填满、浮动圆角玻璃 Dock 根治深色白条、校历色点居中、901 会话失效自动重登+cookie 保活、成绩页当前学期优先 |
@@ -39,24 +40,12 @@ https://raw.githubusercontent.com/cfengli007/fjut-helper/main/latest.json
 ## 发布流程（维护者）
 
 ```bash
-# 1. 构建（源码仓库 github.com/cfengli007/fjut-app）
-flutter build apk --release
-
-# 2. 发布到本仓库（GitHub Release，国内慢但可作回退源）
-gh release create v1.4.0 app-release.apk \
-  --repo cfengli007/fjut-helper \
-  --title "v1.4.0" --notes "更新说明"
-
-# 3. 同步国内镜像（Cloudflare R2，wrangler CLI 已登录）
-#    从 GitHub 公开库直接同步：
-gh release download v1.4.0 -R cfengli007/fjut-helper -p "fjut-helper-v1.4.0.apk" -D /tmp/dist/apk
-wrangler r2 object put fjut-helper/apk/fjut-helper-v1.4.0.apk --file /tmp/dist/apk/fjut-helper-v1.4.0.apk --remote
-wrangler r2 object put fjut-helper/latest.json --file latest.json --remote   # 更新清单同步（wrangler 4 必须 --remote，否则只写本地模拟器）
-
-# 4. 清单同步到 Pages / git（App 三路读取）
-wrangler pages deploy /tmp/dist --project-name fjut-helper   # 仅 latest.json 即可
-git add latest.json && git commit -m "release: v1.1.0" && git push
+# 一键发布（构建完成后执行，自动完成全链路）
+python tool/release.py "更新说明"
 ```
+
+APK 与更新清单由 Cloudflare Worker（`fjut-release-sync`）**自动同步**到 R2：
+每 15 分钟从 GitHub Release 直链拉取，无需手动上传、不走 GitHub API 不限流。
 
 > R2 公网地址：`https://pub-9af78198773a4c3ba438f3fd34a748a4.r2.dev`（bucket `fjut-helper`）。
 
