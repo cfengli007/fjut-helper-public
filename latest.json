@@ -1,9 +1,9 @@
 {
-  "version": "1.5.0",
-  "versionCode": 6,
-  "notes": "1. 检查更新重做：五路镜像并发取最高版本（Cloudflare Pages/R2 优先、GitHub Release 直链不限流），CDN 旧缓存不再误判已是最新\n2. 设置页统一：版本只显示版本号；检查更新是按钮；关于是按钮，点开弹窗查看简介/数据来源/项目地址\n3. 安装包自动同步：Cloudflare Worker 每 15 分钟自动把 Release 的 APK 与清单同步到 R2，不再需要手动上传",
-  "apkUrl": "https://pub-9af78198773a4c3ba438f3fd34a748a4.r2.dev/apk/fjut-helper-v1.5.0.apk",
-  "apkUrlFallback": "https://github.com/cfengli007/fjut-helper/releases/download/v1.5.0/fjut-helper-v1.5.0.apk",
-  "sha256": "5a61a65b4bdc99327e8746df22345b8626068c0facea484bd2e1a0edfec53893",
+  "version": "1.6.0",
+  "versionCode": 7,
+  "notes": "1. 设置页全新改版（WorkBuddy 式行列表）：图标+名称+右侧值/箭头的设置行，分组卡片+细分隔线，主题模式点按弹窗选择，检查更新状态行内显示（已是最新版本/发现新版本），红字退出登录，底部脚注",
+  "apkUrl": "https://pub-9af78198773a4c3ba438f3fd34a748a4.r2.dev/apk/fjut-helper-v1.6.0.apk",
+  "apkUrlFallback": "https://github.com/cfengli007/fjut-helper/releases/download/v1.6.0/fjut-helper-v1.6.0.apk",
+  "sha256": "1ff31b7e87b0173982a309a921dc785ab30022e870b7b12c1e3a63c1fdd29f40",
   "publishedAt": "2026-11-27"
 }
