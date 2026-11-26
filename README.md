@@ -12,17 +12,18 @@
 
 前往 [Releases](https://github.com/cfengli007/fjut-helper/releases) 下载最新 APK。
 
-国内镜像（Cloudflare，同步自本仓库）：
+国内镜像（Cloudflare R2 对象存储，同步自本仓库 Release）：
 
 ```
-https://fjut-helper.pages.dev/apk/fjut-helper-v1.1.0.apk
+https://pub-9af78198773a4c3ba438f3fd34a748a4.r2.dev/apk/fjut-helper-v1.1.0.apk
 ```
 
-更新清单 `latest.json`（App 检查更新读取）：
+更新清单 `latest.json`（App 检查更新读取，Cloudflare / jsDelivr / GitHub 三路）：
 
 ```
 https://fjut-helper.pages.dev/latest.json
 https://cdn.jsdelivr.net/gh/cfengli007/fjut-helper@main/latest.json
+https://raw.githubusercontent.com/cfengli007/fjut-helper/main/latest.json
 ```
 
 ## 版本
@@ -35,20 +36,26 @@ https://cdn.jsdelivr.net/gh/cfengli007/fjut-helper@main/latest.json
 ## 发布流程（维护者）
 
 ```bash
-# 1. 构建
+# 1. 构建（源码仓库 github.com/cfengli007/fjut-app）
 flutter build apk --release
 
-# 2. 发布到本仓库（GitHub Release）
-gh release create v1.1.0 ../fjut_app/build/app/outputs/flutter-apk/app-release.apk \
-  --title "v1.1.0" --notes "更新说明" \
-  --clobber
-# （把 APK 重命名为 fjut-helper-v1.1.0.apk 再上传更直观）
+# 2. 发布到本仓库（GitHub Release，国内慢但可作回退源）
+gh release create v1.1.0 app-release.apk \
+  --repo cfengli007/fjut-helper \
+  --title "v1.1.0" --notes "更新说明"
 
-# 3. 同步国内镜像（Cloudflare Pages，CLI 已登录）
-mkdir -p dist/apk && cp app-release.apk dist/apk/fjut-helper-v1.1.0.apk
-cp latest.json dist/
-wrangler pages deploy dist --project-name fjut-helper
+# 3. 同步国内镜像（Cloudflare R2，wrangler CLI 已登录）
+#    从 GitHub 公开库直接同步：
+gh release download v1.1.0 -R cfengli007/fjut-helper -p "fjut-helper-v1.1.0.apk" -D /tmp/dist/apk
+wrangler r2 object put fjut-helper/apk/fjut-helper-v1.1.0.apk --file /tmp/dist/apk/fjut-helper-v1.1.0.apk
+wrangler r2 object put fjut-helper/latest.json --file latest.json   # 更新清单同步
+
+# 4. 清单同步到 Pages / git（App 三路读取）
+wrangler pages deploy /tmp/dist --project-name fjut-helper   # 仅 latest.json 即可
+git add latest.json && git commit -m "release: v1.1.0" && git push
 ```
+
+> R2 公网地址：`https://pub-9af78198773a4c3ba438f3fd34a748a4.r2.dev`（bucket `fjut-helper`）。
 
 ## 项目结构
 
