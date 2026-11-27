@@ -1,9 +1,12 @@
 {
-  "version": "1.6.0",
-  "versionCode": 7,
-  "notes": "1. 设置页全新改版（WorkBuddy 式行列表）：图标+名称+右侧值/箭头的设置行，分组卡片+细分隔线，主题模式点按弹窗选择，检查更新状态行内显示（已是最新版本/发现新版本），红字退出登录，底部脚注",
-  "apkUrl": "https://pub-9af78198773a4c3ba438f3fd34a748a4.r2.dev/apk/fjut-helper-v1.6.0.apk",
-  "apkUrlFallback": "https://github.com/cfengli007/fjut-helper/releases/download/v1.6.0/fjut-helper-v1.6.0.apk",
-  "sha256": "1ff31b7e87b0173982a309a921dc785ab30022e870b7b12c1e3a63c1fdd29f40",
+  "version": "1.6.1",
+  "versionCode": 8,
+  "notes": "GitHub Actions 云端构建：Android APK + 鸿蒙 HAP。本 Release 是应用内检查更新的分发源。",
+  "apkUrl": "https://pub-9af78198773a4c3ba438f3fd34a748a4.r2.dev/apk/fjut-helper-v1.6.1.apk",
+  "apkUrlFallback": "https://github.com/cfengli007/fjut-helper/releases/download/v1.6.1/fjut-helper-v1.6.1.apk",
+  "hapUrl": "https://pub-9af78198773a4c3ba438f3fd34a748a4.r2.dev/hap/fjut-helper-v1.6.1-ohos.hap",
+  "hapUrlFallback": "https://github.com/cfengli007/fjut-helper/releases/download/v1.6.1/fjut-helper-v1.6.1-ohos.hap",
+  "sha256": "f4c7808bb0ab01d7b3f65627db351c598ae60a562c2c145fa5c76cbee1be53a5",
+  "hapSha256": "6cb5282ea59a6f49c234556c31ad705f4e46370e316d245f82673d120de5fabf",
   "publishedAt": "2026-11-27"
 }
