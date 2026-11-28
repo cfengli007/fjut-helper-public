@@ -1,63 +1,56 @@
 # 富丽宫助手
 
-福建理工大学校园助手 Android 客户端：**课表 / 考试成绩 / 考试时间 / 校历**。
+一款校园课程助手 App（课表 / 考试 / 成绩 / 校历），Flutter 开发，同时支持 Android 与 HarmonyOS（鸿蒙）。
 
-- 通过学校 WebVPN / 校园网直连登录统一认证与教务系统，纯 Dart 抓取，无第三方后端
-- 会话持久化：有效期内打开即用，免重复登录
-- 校历支持法定节假日与调休（班/休标记，与校历一致处接管国务院放假安排，不一致按校历）
-- 深色模式、edge-to-edge 透明导航栏、大屏横竖屏自适应
-- 内置检查更新（启动时 + 设置页）
+> 个人学习与技术研究项目，与任何院校、机构无关；**禁止商用**（详见 [LICENSE](LICENSE)）。
 
-## 下载
+## 功能
 
-前往 [Releases](https://github.com/cfengli007/fjut-helper/releases) 下载最新 APK。
+- **课表**：周视图课程格、当前周高亮、横滑切周
+- **考试**：考试安排一览
+- **成绩**：学期成绩与统计
+- **校历**：月历视图（横滑切月）、节假日 / 调休标注、单日日程明细
 
-国内镜像（Cloudflare R2 对象存储，同步自本仓库 Release）：
+## 平台与技术
 
-```
-https://pub-9af78198773a4c3ba438f3fd34a748a4.r2.dev/apk/fjut-helper-v1.5.0.apk
-```
+| 平台 | 说明 |
+|---|---|
+| Android | 标准 Flutter 构建，armeabi-v7a / arm64-v8a 双 ABI 分包（R8 压缩） |
+| HarmonyOS | flutter_ohos 混合栈；底部 / 侧边 Dock 为 ArkUI 原生「磨砂玻璃胶囊 + 触点光感」 |
 
-更新清单 `latest.json`（App 检查更新读取，Cloudflare / jsDelivr / GitHub 三路）：
+- UI：Flutter（Dart），明暗主题自适应
+- 出包：GitHub Actions 云构建（APK + HAP），应用内检查更新
+- 诊断：启动即记录日志，崩溃 / 白屏可取回（`下载/fjut-helper-logs/`）
 
-```
-https://fjut-helper.pages.dev/latest.json
-https://cdn.jsdelivr.net/gh/cfengli007/fjut-helper@main/latest.json
-https://raw.githubusercontent.com/cfengli007/fjut-helper/main/latest.json
-```
+## 界面
 
-## 版本
+- 浮动玻璃 Dock：横屏右侧竖条、竖屏底部横条；指尖触点光斑（浅色天蓝 / 深色白）跟手
+- 选中 = 图标填色（无选中框）；划过不切页，松手定格到所指页签
 
-| 版本 | 说明 |
-| --- | --- |
-| v1.5.0 | 检查更新多源并发取最高版本（Cloudflare 优先、Release 直链不限流、缓存旧不再误判）、设置页版本/检查更新/关于三卡统一、Release 资产自动同步 R2 |
-| v1.4.0 | 课表块顶格排满课程名不再截断、检查更新修复（失败不再误报已是最新+缓存穿透）、设置页拆分版本/检查更新/关于 |
-| v1.3.0 | 校历日期数字居中、课表教室格式统一「楼 教室号」并完整显示、深色底部灰条根治、Dock 降高、Dock 左右滑动切页 |
-| v1.2.0 | 课表格子显示教师名并居中填满、浮动圆角玻璃 Dock 根治深色白条、校历色点居中、901 会话失效自动重登+cookie 保活、成绩页当前学期优先 |
-| v1.1.0 | 深色导航条修复（edge-to-edge 透明导航栏）、课表格子拉高首屏 8 节、校历班/休与事项色点重构、启动/设置页检查更新 |
-| v1.0.0 | 首个版本：课表 / 成绩 / 考试 / 校历，双通道登录（校园网直连 / WebVPN），深色模式 |
-
-## 发布流程（维护者）
+## 构建
 
 ```bash
-# 一键发布（构建完成后执行，自动完成全链路）
-python tool/release.py "更新说明"
+# 静态检查
+flutter analyze
+
+# Android
+flutter build apk --release
+
+# HarmonyOS（需 flutter_flutter ohos fork 工具链）
+# 出包统一走 GitHub Actions：.github/workflows/build-all.yml
 ```
 
-APK 与更新清单由 Cloudflare Worker（`fjut-release-sync`）**自动同步**到 R2：
-每 15 分钟从 GitHub Release 直链拉取，无需手动上传、不走 GitHub API 不限流。
+## 许可协议
 
-> R2 公网地址：`https://pub-9af78198773a4c3ba438f3fd34a748a4.r2.dev`（bucket `fjut-helper`）。
+本项目采用 **CC BY-NC-SA 4.0（署名-非商业性使用-相同方式共享）** 协议发布：
 
-## 项目结构
+- **允许**：署名后进行非商业性使用、修改与再分发
+- **禁止**：任何商业用途（包括但不限于售卖、广告变现、商业内部分发）
+- **传染**：修改或衍生的作品须以相同协议共享
 
-源码仓库（私有）：[cfengli007/fjut-app](https://github.com/cfengli007/fjut-app)
+协议全文与条款说明见 [LICENSE](LICENSE)；
+标准文本：<https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh>
 
-- `lib/core`：WebVPN / CAS 加密 / 裸 Socket 容错通道
-- `lib/services`：教务接口 / 校历接口 / 会话存储 / 更新检查
-- `lib/models`：数据模型 + 校历「班/休」合并引擎
-- `lib/ui`：Material 3 界面（课表 / 考试 / 成绩 / 校历 / 设置）
+## 免责声明
 
-## 免责
-
-仅供本校学生个人学习使用，请勿高频访问教务接口。
+本项目为个人开发的非官方工具，不隶属、不背书于任何院校或机构；使用者应自行遵守所在学校的数据使用规定。软件按“现状”提供，不作任何担保。
