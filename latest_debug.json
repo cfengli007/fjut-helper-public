@@ -10,10 +10,10 @@
   "apkUrlFallback": "https://github.com/cfengli007/fjut-helper-public/releases/download/v3.0.0-debug-01/fjut-helper-v3.0.0-debug-01-arm64-v8a.apk",
   "hapUrl": "https://pub-9af78198773a4c3ba438f3fd34a748a4.r2.dev/hap-debug/fjut-helper-v3.0.0-debug-01-arkui.hap",
   "hapUrlFallback": "https://github.com/cfengli007/fjut-helper-public/releases/download/v3.0.0-debug-01/fjut-helper-v3.0.0-debug-01-arkui.hap",
-  "sha256": "8132e144d04462c17bfc584ce7b9e5a8948cd17090d29bfd046039d28970590e",
-  "sha256Arm64": "8132e144d04462c17bfc584ce7b9e5a8948cd17090d29bfd046039d28970590e",
-  "sha256ArmeabiV7a": "9023744893f4ad8cb4d241093ebc8bcd62571c4a5bf0f357138ee0d48fcb5858",
-  "hapSha256": "2e0d0b714c7341e2c5e36c60ae690ed484d2a5f45fb66793f3b8faf3edffe041",
+  "sha256": "642a9ec97a16c0f955eaa6cea3191c8241644e517f49080de0edabe2d969d8b9",
+  "sha256Arm64": "642a9ec97a16c0f955eaa6cea3191c8241644e517f49080de0edabe2d969d8b9",
+  "sha256ArmeabiV7a": "f7a263754ff7ac1abcc16de575991cd193e488363537369487b56dca1e0190cc",
+  "hapSha256": "b4977f073f795152bb13323494307451e80f7341adff3c5b4b9b4172d112af2e",
   "publishedAt": "2026-12-01",
   "channel": "debug"
 }
