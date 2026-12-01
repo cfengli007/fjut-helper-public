@@ -1,0 +1,19 @@
+{
+  "version": "3.0.0",
+  "versionCode": 30001,
+  "notes": "【通用】\n- 测试渠道构建（debug 自更新链，不影响正式版）。\nv3.0 首个测试版：新增今日课程桌面卡片（安卓 AppWidget + 鸿蒙 ArkTS 卡片）；测试版应用内自更新（独立 latest_debug.json 渠道，与正式版完全隔离）",
+  "apkUrlArm64": "https://pub-9af78198773a4c3ba438f3fd34a748a4.r2.dev/apk-debug/fjut-helper-v3.0.0-debug-01-arm64-v8a.apk",
+  "apkUrlArm64Fallback": "https://github.com/cfengli007/fjut-helper-public/releases/download/v3.0.0-debug-01/fjut-helper-v3.0.0-debug-01-arm64-v8a.apk",
+  "apkUrlArmeabiV7a": "https://pub-9af78198773a4c3ba438f3fd34a748a4.r2.dev/apk-debug/fjut-helper-v3.0.0-debug-01-armeabi-v7a.apk",
+  "apkUrlArmeabiV7aFallback": "https://github.com/cfengli007/fjut-helper-public/releases/download/v3.0.0-debug-01/fjut-helper-v3.0.0-debug-01-armeabi-v7a.apk",
+  "apkUrl": "https://pub-9af78198773a4c3ba438f3fd34a748a4.r2.dev/apk-debug/fjut-helper-v3.0.0-debug-01-arm64-v8a.apk",
+  "apkUrlFallback": "https://github.com/cfengli007/fjut-helper-public/releases/download/v3.0.0-debug-01/fjut-helper-v3.0.0-debug-01-arm64-v8a.apk",
+  "hapUrl": "https://pub-9af78198773a4c3ba438f3fd34a748a4.r2.dev/hap-debug/fjut-helper-v3.0.0-debug-01-arkui.hap",
+  "hapUrlFallback": "https://github.com/cfengli007/fjut-helper-public/releases/download/v3.0.0-debug-01/fjut-helper-v3.0.0-debug-01-arkui.hap",
+  "sha256": "8132e144d04462c17bfc584ce7b9e5a8948cd17090d29bfd046039d28970590e",
+  "sha256Arm64": "8132e144d04462c17bfc584ce7b9e5a8948cd17090d29bfd046039d28970590e",
+  "sha256ArmeabiV7a": "9023744893f4ad8cb4d241093ebc8bcd62571c4a5bf0f357138ee0d48fcb5858",
+  "hapSha256": "2e0d0b714c7341e2c5e36c60ae690ed484d2a5f45fb66793f3b8faf3edffe041",
+  "publishedAt": "2026-12-01",
+  "channel": "debug"
+}
